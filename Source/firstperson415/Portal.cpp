@@ -11,6 +11,7 @@ APortal::APortal()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 
+	// Initializing actor
 	mesh = CreateDefaultSubobject<UStaticMeshComponent>("Mesh");
 	boxComp = CreateDefaultSubobject<UBoxComponent>("Box Comp");
 	sceneCapture = CreateDefaultSubobject<USceneCaptureComponent2D>("Capture");
@@ -29,6 +30,7 @@ APortal::APortal()
 void APortal::BeginPlay()
 {
 	Super::BeginPlay();
+	// Hides mesh and allows function on overlap to happen
 	boxComp->OnComponentBeginOverlap.AddDynamic(this, &APortal::OnOverLapBegin);
 	mesh->SetHiddenInSceneCapture(true);
 
@@ -47,6 +49,7 @@ void APortal::Tick(float DeltaTime)
 
 }
 
+// Defines overlap. Checks if other actor is player and if other portal is linked then teleports player and waits to set bool.
 void APortal::OnOverLapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFrontSweep, const FHitResult& SweerpResult)
 {
 	Afirstperson415Character* playerChar = Cast<Afirstperson415Character>(OtherActor);
@@ -70,6 +73,7 @@ void APortal::OnOverLapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherA
 	}
 }
 
+// Sets bool from timer
 void APortal::SetBool(Afirstperson415Character* playerChar)
 {
 	if (playerChar)
@@ -78,6 +82,7 @@ void APortal::SetBool(Afirstperson415Character* playerChar)
 	}
 }
 
+// Capture scene data every tick to display.
 void APortal::UpdatePortal()
 {
 	FVector Location = this->GetActorLocation() - OtherPortal->GetActorLocation();

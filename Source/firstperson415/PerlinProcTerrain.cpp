@@ -13,6 +13,7 @@ APerlinProcTerrain::APerlinProcTerrain()
 
 	ProcMesh = CreateDefaultSubobject<UProceduralMeshComponent>("Procedural Mesh");
 	ProcMesh->SetupAttachment(GetRootComponent());
+	ProcMesh->SetCanEverAffectNavigation(false);
 
 }
 

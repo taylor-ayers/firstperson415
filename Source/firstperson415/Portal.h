@@ -29,6 +29,7 @@ public:
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 
+	// Properties that allow portals to have mesh, box, scene capture, render texture, material, link other portal, and arrow
 	UPROPERTY(EditAnywhere)
 		UStaticMeshComponent* mesh;
 
@@ -50,6 +51,7 @@ public:
 	UPROPERTY(EditAnywhere)
 		UMaterialInterface* mat;
 
+	// Functions that control portal behavior
 	UFUNCTION()
 		void OnOverLapBegin(class UPrimitiveComponent* OverlappedComp, class AActor* OtherActor, class UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFrontSweep, const FHitResult& SweerpResult);
 
